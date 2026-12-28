@@ -1244,11 +1244,16 @@
     function getDayStats(dateISO) {
       const iso = normalizeDateISO(dateISO);
       const totalSlots = TIME_SLOTS.length;
+      const seenSlots = new Set();
       const dayAppts = state.appointments.filter((a) => {
         const st = normalizeStatusKey(a.status);
-        return normalizeDateISO(a.dateISO) === iso && (st === "confirmada" || st === "atendida" || st === "confirmado" || st === "ocupada" || st === "agendada");
+        const active = st === "confirmada" || st === "atendida" || st === "confirmado" || st === "ocupada" || st === "agendada";
+        if (!active || normalizeDateISO(a.dateISO) !== iso) return false;
+        const tKey = normalizeTimeKey(a.time);
+        if (tKey) seenSlots.add(tKey);
+        return true;
       });
-      const bookedCount = dayAppts.length;
+      const bookedCount = seenSlots.size > 0 ? Math.min(totalSlots, Math.max(dayAppts.length, seenSlots.size)) : dayAppts.length;
       const availableCount = Math.max(0, totalSlots - bookedCount);
       const income = dayAppts.reduce((sum, a) => sum + Number(a.price || 0), 0);
       return { totalSlots, bookedCount, availableCount, income, appts: dayAppts };
