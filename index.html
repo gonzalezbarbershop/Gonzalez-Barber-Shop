@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>González Barber Shop — Citas en Línea</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0b0c',
+            surface: '#121214',
+            elevated: '#18181b',
+            line: '#26262a',
+            gold: '#d4af37',
+            goldDark: '#c9a227',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #0b0b0c;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Detalle sutil superior tipo barbería */
+    .barber-bar {
+      height: 4px;
+      background: repeating-linear-gradient(
+        -55deg,
+        #d4af37 0px,
+        #d4af37 12px,
+        #121214 12px,
+        #121214 24px
+      );
+    }
+
+    /* Estilo del selector de fecha en modo oscuro */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.35) saturate(3) hue-rotate(10deg);
+      cursor: pointer;
+    }
+
+    /* Marco uniforme para fotos de servicios y logo de respaldo (imagen completa sin recortes) */
+    .service-img-frame {
+      width: 100%;
+      height: 185px;
+      background-color: #0b0b0c;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid #26262a;
+      padding: 6px;
+    }
+    .service-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 8px;
+    }
+    .service-img-frame img.is-logo {
+      width: 52%;
+      height: 72%;
+      object-fit: contain;
+      object-position: center;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+    /* Fondo tipo mármol oscuro con destellos dorados sutiles */
+    .luxury-bg {
+      background-color: #070709;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(212, 175, 55, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.06), transparent 45%),
+        linear-gradient(135deg, rgba(255,255,255,0.015) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255,255,255,0.015) 25%, transparent 25%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    .gold-pill-btn {
+      background: linear-gradient(135deg, #17171a 0%, #0b0b0d 65%, #1d180a 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(243, 217, 124, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+    .gold-pill-btn:hover {
+      border-color: #f3d97c;
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.24);
+    }
+
+    .ornate-card {
+      background: linear-gradient(180deg, rgba(20, 20, 24, 0.96) 0%, rgba(11, 11, 13, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(212, 175, 55, 0.08);
+    }
+
+    .price-dots {
+      flex: 1;
+      border-bottom: 1px dotted rgba(212, 175, 55, 0.35);
+      margin: 0 8px 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col luxury-bg text-zinc-100 antialiased">
+
+  <!-- Barra superior decorativa -->
+  <div class="barber-bar w-full"></div>
+
+  <!-- Encabezado fijo superior -->
+  <header class="sticky top-0 z-40 border-b border-line bg-obsidian/95 backdrop-blur-md">
+    <div class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <!-- Logo circular + Título -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-surface shadow-md shadow-gold/10">
+          <!-- Ícono SVG de tijeras en dorado -->
+          <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-[0.12em] text-white sm:text-base uppercase">
+            GONZÁLEZ BARBER SHOP
+          </h1>
+          <p class="text-[10px] font-bold tracking-[0.18em] text-gold sm:text-[11px] uppercase">
+            “EL BARBERO DE LAS ESTRELLAS”
+          </p>
+        </div>
+      </div>
+
+      <!-- Botón alternar Vista Cliente / Vista Barbero -->
+      <button
+        id="toggleViewBtn"
+        type="button"
+        onclick="toggleView()"
+        class="inline-flex items-center gap-2 rounded-xl border border-gold/50 bg-surface px-3.5 py-2 text-xs font-semibold text-gold transition hover:bg-gold hover:text-obsidian active:scale-[0.98] sm:px-4 sm:py-2.5 sm:text-sm"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span id="toggleViewLabel">Vista Cliente</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="mx-auto w-full max-w-[1440px] flex-1 px-3 py-6 sm:px-5 lg:py-8">
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-start">
+
+      <!-- LATERAL IZQUIERDO: LISTA DE PRECIOS Y PROMO (ESTILO CLÁSICO DORADO) -->
+      <aside class="hidden xl:block xl:col-span-3 sticky top-24 space-y-5">
+        <div class="ornate-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col items-center text-center border-b border-gold/25 pb-4">
+            <div class="h-24 w-24 rounded-full border-2 border-gold/70 bg-obsidian p-1.5 shadow-lg shadow-gold/15 flex items-center justify-center overflow-hidden">
+              <img src="img/logo.png" alt="Logo González Barber Shop" class="h-full w-full object-contain rounded-full" onerror="this.style.display='none'" />
+            </div>
+            <p class="mt-3 text-[10px] font-bold tracking-[0.22em] text-gold uppercase">“EL BARBERO DE LAS ESTRELLAS”</p>
+            <h2 class="text-sm font-extrabold tracking-wider text-white uppercase">GONZÁLEZ BARBER SHOP</h2>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold tracking-[0.16em] text-gold uppercase text-center">LISTA DE PRECIOS</h3>
+            <div class="flex items-end text-xs">
+              <span class="text-zinc-200 font-medium">Corte Clásico</span>
+              <span class="price-dots"></span>
+              <span class="font-extrabold text-gold">$5.00</span>
+            </div>
+            <div class="flex items-end text-xs">
+              <span class="text-zinc-200 font-medium">Fade / Degradado</span>
+              <span class="price-dots"></span>
+              <span class="font-extrabold text-gold">$6.00</span>
+            </div>
+            <div class="flex items-end text-xs">
+              <span class="text-zinc-200 font-medium">Arreglo de Barba</span>
+              <span class="price-dots"></span>
+              <span class="font-extrabold text-gold">$4.00</span>
+            </div>
+            <div class="flex items-end text-xs">
+              <span class="text-zinc-200 font-medium">Corte + Barba</span>
+              <span class="price-dots"></span>
+              <span class="font-extrabold text-gold">$9.00</span>
+            </div>
+            <div class="flex items-end text-xs">
+              <span class="text-zinc-200 font-medium">Corte Infantil</span>
+              <span class="price-dots"></span>
+              <span class="font-extrabold text-gold">$4.00</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-gold/30 bg-gold/10 p-3 text-center space-y-1">
+            <p class="text-[10px] font-extrabold tracking-wider text-gold uppercase">ESPECIAL FIN DE AÑO</p>
+            <p class="text-xs text-zinc-200">29, 30 y 31 de Dic • Cupos limitados</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COLUMNA CENTRAL: AGENDA / PANEL -->
+      <div class="xl:col-span-6 space-y-8">
+
+    <!-- ==================== VISTA CLIENTE ==================== -->
+    <section id="clientView" class="space-y-8">
+
+      <!-- Banner Especial Fin de Año -->
+      <div class="rounded-2xl border border-gold/40 bg-gradient-to-br from-[#19160d] via-surface to-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="space-y-1.5">
+            <span class="inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-0.5 text-[11px] font-bold tracking-wider text-gold uppercase">
+              ESPECIAL FIN DE AÑO
+            </span>
+            <h2 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              ¡ÚLTIMOS DÍAS DISPONIBLES!
+            </h2>
+            <p class="text-xs text-zinc-300 sm:text-sm">
+              Agenda tu cita para el <strong class="text-gold">29, 30 y 31 de diciembre</strong> y no te quedes sin tu lugar.
+            </p>
+          </div>
+          <!-- 3 etiquetas rápidas de fecha -->
+          <div class="flex shrink-0 items-center gap-2.5">
+            <button type="button" onclick="selectDate('2026-12-29')" class="rounded-xl bg-white px-3.5 py-2 text-center text-obsidian shadow transition hover:bg-gold">
+              <span class="block text-[9px] font-bold tracking-wider uppercase">DIC</span>
+              <span class="block text-lg font-extrabold leading-none">29</span>
+            </button>
+            <button type="button" onclick="selectDate('2026-12-30')" class="rounded-xl bg-white px-3.5 py-2 text-center text-obsidian shadow transition hover:bg-gold">
+              <span class="block text-[9px] font-bold tracking-wider uppercase">DIC</span>
+              <span class="block text-lg font-extrabold leading-none">30</span>
+            </button>
+            <button type="button" onclick="selectDate('2026-12-31')" class="rounded-xl bg-white px-3.5 py-2 text-center text-obsidian shadow transition hover:bg-gold">
+              <span class="block text-[9px] font-bold tracking-wider uppercase">DIC</span>
+              <span class="block text-lg font-extrabold leading-none">31</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 1: Elige tu servicio -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-xs font-extrabold text-obsidian">1</span>
+            <h3 class="text-lg font-bold text-white sm:text-xl">Elige tu servicio</h3>
+          </div>
+          <span class="text-xs text-zinc-400">Toca para seleccionar</span>
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- Paso 2: Selecciona el día -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-xs font-extrabold text-obsidian">2</span>
+          <h3 class="text-lg font-bold text-white sm:text-xl">Selecciona el día</h3>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-3 gap-3" id="quickDaysGrid">
+            <button type="button" data-date="2026-12-29" onclick="selectDate('2026-12-29')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
+              <span class="block text-[10px] font-semibold tracking-widest uppercase opacity-80">MAR</span>
+              <span class="block text-2xl font-extrabold leading-tight">29</span>
+              <span class="block text-[10px] font-semibold uppercase opacity-80">DIC</span>
+            </button>
+            <button type="button" data-date="2026-12-30" onclick="selectDate('2026-12-30')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
+              <span class="block text-[10px] font-semibold tracking-widest uppercase opacity-80">MIÉ</span>
+              <span class="block text-2xl font-extrabold leading-tight">30</span>
+              <span class="block text-[10px] font-semibold uppercase opacity-80">DIC</span>
+            </button>
+            <button type="button" data-date="2026-12-31" onclick="selectDate('2026-12-31')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
+              <span class="block text-[10px] font-semibold tracking-widest uppercase opacity-80">JUE</span>
+              <span class="block text-2xl font-extrabold leading-tight">31</span>
+              <span class="block text-[10px] font-semibold uppercase opacity-80">DIC</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <label for="datePicker" class="text-xs text-zinc-400 sm:text-sm">
+              ¿Prefieres otra fecha? Elige en el calendario:
+            </label>
+            <input
+              id="datePicker"
+              type="date"
+              value="2026-12-29"
+              onchange="selectDate(this.value)"
+              class="rounded-xl border border-line bg-obsidian px-3.5 py-2 text-sm font-medium text-white focus:border-gold focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Selecciona tu horario -->
+      <div class="space-y-4">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-xs font-extrabold text-obsidian">3</span>
+            <h3 class="text-lg font-bold text-white sm:text-xl">Selecciona tu horario</h3>
+          </div>
+          <!-- Leyenda -->
+          <div class="flex flex-wrap items-center gap-4 text-xs text-zinc-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-gold"></span> Elegido
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-zinc-600"></span> Libre
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span> Ocupado
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-4">
+          <p id="slotsDateLabel" class="text-xs font-bold tracking-[0.14em] text-gold uppercase">
+            HORARIOS PARA EL 29 DIC 2026
+          </p>
+          <div id="timeSlotsGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4"></div>
+        </div>
+      </div>
+
+      <!-- Paso 4: Tus datos y Resumen -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Columna izquierda: Tus datos -->
+        <div class="space-y-4 lg:col-span-7">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-xs font-extrabold text-obsidian">4</span>
+            <h3 class="text-lg font-bold text-white sm:text-xl">Tus datos</h3>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface p-5 space-y-4">
+            <div>
+              <label for="clientName" class="mb-1.5 block text-xs font-semibold text-zinc-300">
+                Nombre completo
+              </label>
+              <input
+                id="clientName"
+                type="text"
+                placeholder="Ej. Carlos González"
+                class="w-full rounded-xl border border-line bg-obsidian px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-gold focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="clientPhone" class="mb-1.5 block text-xs font-semibold text-zinc-300">
+                Número de WhatsApp
+              </label>
+              <input
+                id="clientPhone"
+                type="tel"
+                placeholder="Ej. 7845-1200"
+                class="w-full rounded-xl border border-line bg-obsidian px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-gold focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Resumen -->
+        <div class="space-y-4 lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-xs font-bold text-gold">✓</span>
+            <h3 class="text-lg font-bold text-white sm:text-xl">Resumen</h3>
+          </div>
+          <div class="rounded-2xl border border-gold/35 bg-surface p-5 space-y-4">
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+                <span class="text-zinc-400">Servicio</span>
+                <span id="summaryService" class="text-right font-semibold text-white">Fade / Degradado (40 min)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+                <span class="text-zinc-400">Fecha</span>
+                <span id="summaryDate" class="font-semibold text-white">29 Dic 2026</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+                <span class="text-zinc-400">Horario</span>
+                <span id="summaryTime" class="font-semibold text-gold">Sin elegir</span>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="font-medium text-zinc-200">Total estimado</span>
+                <span id="summaryPrice" class="text-2xl font-extrabold text-gold">$6.00</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="confirmBooking()"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold to-goldDark px-4 py-3.5 text-sm font-extrabold text-obsidian shadow-lg shadow-gold/15 transition hover:brightness-110 active:scale-[0.99]"
+            >
+              <!-- Ícono WhatsApp -->
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Confirmar y Enviar por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta estética para móvil/tablet (en PC ya va en los laterales) -->
+      <div class="xl:hidden ornate-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-gold/25 pb-2.5">
+          <div>
+            <p class="text-[10px] font-bold tracking-[0.18em] text-gold uppercase">GONZÁLEZ BARBER SHOP • “EL BARBERO DE LAS ESTRELLAS”</p>
+            <p class="text-xs text-zinc-300">Horario: 9:00 AM – 7:00 PM • Cupos limitados</p>
+          </div>
+          <a href="https://wa.me/50374670712" target="_blank" rel="noopener noreferrer" class="rounded-full border border-gold/60 bg-gold/15 px-3 py-1.5 text-[11px] font-bold text-gold">
+            WhatsApp
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div class="rounded-xl border border-line bg-obsidian/70 px-3 py-2 flex justify-between">
+            <span class="text-zinc-300">Corte Clásico</span><strong class="text-gold">$5.00</strong>
+          </div>
+          <div class="rounded-xl border border-line bg-obsidian/70 px-3 py-2 flex justify-between">
+            <span class="text-zinc-300">Fade</span><strong class="text-gold">$6.00</strong>
+          </div>
+          <div class="rounded-xl border border-line bg-obsidian/70 px-3 py-2 flex justify-between">
+            <span class="text-zinc-300">Barba</span><strong class="text-gold">$4.00</strong>
+          </div>
+          <div class="rounded-xl border border-line bg-obsidian/70 px-3 py-2 flex justify-between">
+            <span class="text-zinc-300">Corte + Barba</span><strong class="text-gold">$9.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de confirmación en pantalla -->
+      <div id="confirmationCard" class="hidden rounded-2xl border border-emerald-500/40 bg-emerald-950/25 p-5 sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1">
+            <p class="text-xs font-bold tracking-wider text-emerald-400 uppercase">¡Cita confirmada y bloqueada!</p>
+            <h4 id="confirmTitle" class="text-lg font-bold text-white"></h4>
+            <p id="confirmDetails" class="text-xs text-zinc-300 sm:text-sm"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a
+              id="whatsappLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-obsidian transition hover:bg-emerald-400"
+            >
+              Abrir WhatsApp
+            </a>
+            <button
+              type="button"
+              onclick="copyConfirmationMessage()"
+              class="inline-flex items-center justify-center rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-gold/60"
+            >
+              Copiar mensaje
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA BARBERO ==================== -->
+    <section id="barberView" class="hidden space-y-6">
+      <!-- Encabezado del panel -->
+      <div class="rounded-2xl border border-gold/30 bg-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1.5">
+            <span class="inline-block rounded-full border border-gold/40 bg-gold/10 px-3 py-0.5 text-[10px] font-bold tracking-[0.16em] text-gold uppercase">
+              PANEL DE CONTROL • DEMO
+            </span>
+            <h2 class="text-2xl font-extrabold tracking-tight text-white">
+              AGENDA EN TIEMPO REAL
+            </h2>
+            <p class="text-xs text-zinc-400 sm:text-sm">
+              Revisa tus citas por día, márcalas como atendidas o libera horarios cancelados.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="restoreDemoData()"
+            class="self-start rounded-xl border border-line bg-obsidian px-4 py-2.5 text-xs font-semibold text-zinc-200 transition hover:border-gold/60 hover:text-gold sm:self-center"
+          >
+            Restaurar datos demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Indicadores generales + Pestañas del panel -->
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2" id="barberTabs">
+          <button type="button" data-tab="calendar" onclick="setBarberTab('calendar')" class="barber-tab-btn rounded-xl border border-gold bg-gold px-4 py-2 text-xs font-extrabold text-obsidian transition">
+            Calendario (Rojo/Verde)
+          </button>
+          <button type="button" data-tab="weekly" onclick="setBarberTab('weekly')" class="barber-tab-btn rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-gold/60">
+            Calendario Semanal
+          </button>
+          <button type="button" data-tab="list" onclick="setBarberTab('list')" class="barber-tab-btn rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-gold/60">
+            Lista de Citas
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="rounded-xl border border-rose-500/40 bg-rose-950/25 px-3.5 py-2 text-xs">
+            <span class="text-rose-200/80">Agendados:</span>
+            <strong id="kpiAgendados" class="ml-1 text-sm text-rose-300">0</strong>
+          </div>
+          <div class="rounded-xl border border-emerald-500/40 bg-emerald-950/25 px-3.5 py-2 text-xs">
+            <span class="text-emerald-200/80">Disponibles (día):</span>
+            <strong id="kpiDisponibles" class="ml-1 text-sm text-emerald-300">0</strong>
+          </div>
+          <div class="rounded-xl border border-line bg-surface px-3.5 py-2 text-xs">
+            <span class="text-zinc-400">Citas:</span>
+            <strong id="kpiCitas" class="ml-1 text-sm text-white">0</strong>
+          </div>
+          <div class="rounded-xl border border-gold/35 bg-surface px-3.5 py-2 text-xs">
+            <span class="text-zinc-400">Ingreso:</span>
+            <strong id="kpiIngreso" class="ml-1 text-sm text-gold">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 1: CALENDARIO MENSUAL (ROJO AGENDADOS / VERDE DISPONIBLES POR DÍA) -->
+      <div id="barberCalendarPanel" class="space-y-5">
+        <div class="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="shiftCalendarMonth(-1)" class="rounded-lg border border-line bg-obsidian px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-gold/60">◀</button>
+              <h3 id="calendarMonthLabel" class="min-w-[160px] text-center text-sm font-extrabold uppercase tracking-wider text-white">Diciembre 2026</h3>
+              <button type="button" onclick="shiftCalendarMonth(1)" class="rounded-lg border border-line bg-obsidian px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-gold/60">▶</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5 text-rose-300">
+                <span class="h-3 w-3 rounded bg-rose-500/70 border border-rose-400"></span> Agendados (rojo)
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-300">
+                <span class="h-3 w-3 rounded bg-emerald-500/70 border border-emerald-400"></span> Disponibles (verde)
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+            <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+          </div>
+          <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <!-- Detalle del día seleccionado en el calendario -->
+        <div class="rounded-2xl border border-gold/30 bg-surface p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-gold">DETALLE POR DÍA</p>
+              <h4 id="selectedDayTitle" class="text-lg font-extrabold text-white">29 Dic 2026</h4>
+            </div>
+            <div id="selectedDayBadges" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+          </div>
+          <div id="selectedDaySlotsGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7"></div>
+        </div>
+      </div>
+
+      <!-- VISTA 2: CALENDARIO SEMANAL (FECHA, DÍA Y TOTAL EN NÚMEROS) -->
+      <div id="barberWeeklyPanel" class="hidden space-y-4">
+        <div class="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="shiftWeek(-7)" class="rounded-lg border border-line bg-obsidian px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-gold/60">◀ Semana ant.</button>
+              <h3 id="weekRangeLabel" class="text-sm font-extrabold text-white">Semana</h3>
+              <button type="button" onclick="shiftWeek(7)" class="rounded-lg border border-line bg-obsidian px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-gold/60">Semana sig. ▶</button>
+            </div>
+            <div id="weekTotalBadge" class="rounded-xl border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-extrabold text-gold">
+              Total semana: 0 agendados
+            </div>
+          </div>
+
+          <div id="weeklyCalendarGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-7"></div>
+        </div>
+      </div>
+
+      <!-- VISTA 3: FILTROS Y LISTA DE CITAS -->
+      <div id="barberListPanel" class="hidden space-y-4">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div id="barberFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="appointmentsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+      </div>
+
+      <!-- LATERAL DERECHO: REDES Y CONTACTO (ESTILO MARMOL/DORADO) -->
+      <aside class="hidden xl:block xl:col-span-3 sticky top-24 space-y-5">
+        <div class="ornate-card rounded-2xl p-5 space-y-4">
+          <div class="text-center border-b border-gold/25 pb-3">
+            <p class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase">CONECTA CON NOSOTROS</p>
+            <h3 class="text-sm font-extrabold tracking-wider text-white uppercase">REDES Y RESERVAS</h3>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="https://wa.me/50374670712" target="_blank" rel="noopener noreferrer" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.17h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/>
+                </svg>
+              </span>
+              <span>WhatsApp Directo</span>
+            </a>
+            <a href="#clientView" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span>Instagram (@gonzalezbarber)</span>
+            </a>
+            <a href="#clientView" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.14 15.7a6.34 6.34 0 0 0 10.82 4.48 6.27 6.27 0 0 0 1.86-4.48V8.74a8.28 8.28 0 0 0 4.77 1.52V6.81a4.84 4.84 0 0 1-1-.12z"/>
+                </svg>
+              </span>
+              <span>TikTok (Cortes &amp; Fade)</span>
+            </a>
+            <a href="#clientView" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                </svg>
+              </span>
+              <span>Facebook Oficial</span>
+            </a>
+          </div>
+
+          <div class="rounded-xl border border-line bg-obsidian/80 p-3.5 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-zinc-400">Horario</span>
+              <span class="font-semibold text-gold">9:00 AM – 7:00 PM</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-zinc-400">Atención</span>
+              <span class="font-semibold text-zinc-200">Previa cita</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-zinc-400">Zona</span>
+              <span class="font-semibold text-zinc-200">Apopa / El Salvador</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="mt-12 border-t border-line bg-obsidian py-6 text-center text-xs text-zinc-500">
+    © 2026 González Barber Shop — “El barbero de las estrellas” • Agenda en línea
+  </footer>
+
+  <!-- Aviso flotante (reemplaza alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-gold/60 bg-elevated px-4 py-3 text-xs font-medium text-white shadow-2xl"></div>
+
+  <script>
+    // =========================================================================
+    // CONEXIÓN FUTURA CON GOOGLE APPS SCRIPT
+    // Cuando publiques tu Web App de Apps Script (URL que termina en /exec),
+    // pégala aquí para sincronizar servicios y citas con Google Sheets.
+    // Ejemplo: const API_URL = "https://script.google.com/macros/s/TU_ID/exec";
+    // =========================================================================
+    const API_URL = "";
+
+    const STORAGE_KEY = "gonzalez_barber_shop_appointments_v1";
+
+    // Número de WhatsApp de la barbería (solo dígitos con código de país, ej. 5037000000)
+    const BARBER_WHATSAPP = "50374670712";
+
+    const LOGO_CANDIDATES = ["img/logo.png", "img/logo.jpg", "img/logo.jpeg", "img/logo.webp"];
+    const LOGO_IMAGE = LOGO_CANDIDATES[0];
+
+    const SERVICES = [
+      {
+        id: "clasico",
+        name: "Corte Clásico",
+        desc: "Tijera y máquina, acabado limpio y natural.",
+        duration: 30,
+        price: 5.00,
+        image: "img/corte clasico.png",
+      },
+      {
+        id: "fade",
+        name: "Fade / Degradado",
+        desc: "Low, Mid o High Fade con terminación a navaja.",
+        duration: 40,
+        price: 6.00,
+        image: "img/fade degradado.png",
+      },
+      {
+        id: "barba",
+        name: "Arreglo de Barba",
+        desc: "Perfilado, rebajado y toalla caliente.",
+        duration: 20,
+        price: 4.00,
+        image: "img/corte mas barba.png",
+      },
+      {
+        id: "combo",
+        name: "Corte + Barba",
+        desc: "Servicio completo con perfilado y acabado.",
+        duration: 50,
+        price: 9.00,
+        image: "img/logo.png",
+      },
+      {
+        id: "infantil",
+        name: "Corte Infantil",
+        desc: "Corte cómodo y moderno para niños.",
+        duration: 25,
+        price: 4.00,
+        image: "img/logo.png",
+      },
+    ];
+
+    function getServiceImageUrl(svc) {
+      const raw = (svc && (svc.image || svc.Imagen || svc.imagen || "")).toString().trim();
+      if (!raw) return LOGO_IMAGE;
+      return encodeURI(raw);
+    }
+
+    function handleServiceImgError(imgEl) {
+      const idx = Number(imgEl.dataset.logoIdx || "0");
+      if (idx < LOGO_CANDIDATES.length) {
+        imgEl.dataset.logoIdx = String(idx + 1);
+        imgEl.classList.add("is-logo");
+        imgEl.src = LOGO_CANDIDATES[idx];
+        return;
+      }
+      imgEl.style.display = "none";
+    }
+
+    const TIME_SLOTS = [
+      "09:00 AM", "09:45 AM", "10:30 AM", "11:15 AM",
+      "12:00 PM", "12:45 PM", "01:30 PM", "02:15 PM",
+      "03:00 PM", "03:45 PM", "04:30 PM", "05:15 PM",
+      "06:00 PM", "06:45 PM",
+    ];
+
+    const DEMO_APPOINTMENTS = [
+      {
+        id: "demo-1",
+        dateISO: "2026-12-29",
+        time: "10:30 AM",
+        status: "Confirmada",
+        client: "Diego Ramírez",
+        phone: "7845-1200",
+        serviceName: "Fade / Degradado",
+        price: 6.00,
+      },
+      {
+        id: "demo-2",
+        dateISO: "2026-12-29",
+        time: "03:00 PM",
+        status: "Confirmada",
+        client: "Luis Hernández",
+        phone: "7211-8890",
+        serviceName: "Corte + Barba",
+        price: 9.00,
+      },
+      {
+        id: "demo-3",
+        dateISO: "2026-12-30",
+        time: "11:15 AM",
+        status: "Confirmada",
+        client: "José Morales",
+        phone: "7600-3421",
+        serviceName: "Corte Clásico",
+        price: 5.00,
+      },
+      {
+        id: "demo-4",
+        dateISO: "2026-12-30",
+        time: "04:30 PM",
+        status: "Atendida",
+        client: "Bryan Castro",
+        phone: "7932-4410",
+        serviceName: "Fade / Degradado",
+        price: 6.00,
+      },
+      {
+        id: "demo-5",
+        dateISO: "2026-12-31",
+        time: "09:45 AM",
+        status: "Confirmada",
+        client: "Kevin López",
+        phone: "7412-9055",
+        serviceName: "Corte + Barba",
+        price: 9.00,
+      },
+      {
+        id: "demo-6",
+        dateISO: "2026-12-31",
+        time: "01:30 PM",
+        status: "Confirmada",
+        client: "Carlos Méndez",
+        phone: "7788-5544",
+        serviceName: "Arreglo de Barba",
+        price: 4.00,
+      },
+    ];
+
+    const MONTHS_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+    let state = {
+      view: "client",
+      selectedServiceId: "fade", // Preseleccionado por defecto
+      selectedDateISO: "2026-12-29",
+      selectedTime: null,
+      barberFilter: "all",
+      barberTab: "calendar", // "calendar" | "weekly" | "list"
+      calendarMonth: "2026-12", // YYYY-MM
+      selectedCalendarDay: "2026-12-29",
+      weekStartISO: "2026-12-28", // Monday of the week containing Dec 29-31, 2026
+      lastMessage: "",
+      appointments: loadAppointments(),
+    };
+
+    function formatDateLabel(dateISO) {
+      if (!dateISO || !dateISO.includes("-")) return dateISO;
+      const [y, m, d] = dateISO.split("-").map(Number);
+      return `${d} ${MONTHS_ES[(m || 1) - 1]} ${y}`;
+    }
+
+    function loadAppointments() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        // Si localStorage no está disponible, se usan los datos demo
+      }
+      return DEMO_APPOINTMENTS.map((a) => ({ ...a }));
+    }
+
+    function saveAppointments() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.appointments));
+      } catch (e) {
+        // Ignorar errores de almacenamiento restringido
+      }
+    }
+
+    function showToast(text, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.className = `fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl ${
+        isError
+          ? "border-rose-500/70 bg-rose-950 text-rose-100"
+          : "border-gold/70 bg-elevated text-white"
+      }`;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
+
+    function getSelectedService() {
+      return SERVICES.find((s) => s.id === state.selectedServiceId) || SERVICES[1];
+    }
+
+    function toggleView() {
+      state.view = state.view === "client" ? "barber" : "client";
+      const clientView = document.getElementById("clientView");
+      const barberView = document.getElementById("barberView");
+      const label = document.getElementById("toggleViewLabel");
+
+      if (state.view === "barber") {
+        clientView.classList.add("hidden");
+        barberView.classList.remove("hidden");
+        label.textContent = "Vista Barbero";
+        renderClientView();
+      } else {
+        barberView.classList.add("hidden");
+        clientView.classList.remove("hidden");
+        label.textContent = "Vista Cliente";
+        renderClientView();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = SERVICES.map((svc) => {
+        const isSelected = svc.id === state.selectedServiceId;
+        const imgSrc = getServiceImageUrl(svc);
+        const lowerSrc = decodeURI(imgSrc).toLowerCase();
+        const isDefaultLogo = LOGO_CANDIDATES.some((c) => lowerSrc.endsWith("/" + c) || lowerSrc === c);
+        return `
+          <button
+            type="button"
+            onclick="selectService('${svc.id}')"
+            class="w-full rounded-2xl border p-4 text-left transition active:scale-[0.99] ${
+              isSelected
+                ? "border-gold bg-gold/10 ring-1 ring-gold/40"
+                : "border-line bg-surface hover:border-gold/50"
+            }"
+          >
+            <div class="service-img-frame mb-3.5">
+              <img
+                src="${imgSrc}"
+                alt="${svc.name}"
+                loading="lazy"
+                class="${isDefaultLogo ? "is-logo" : ""}"
+                onerror="handleServiceImgError(this)"
+              />
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-white sm:text-base">${svc.name}</span>
+                  ${isSelected ? '<span class="h-2 w-2 rounded-full bg-gold"></span>' : ""}
+                </div>
+                <p class="text-xs text-zinc-400">${svc.desc}</p>
+              </div>
+              <span class="shrink-0 text-base font-extrabold ${isSelected ? "text-gold" : "text-goldDark"}">
+                $${svc.price.toFixed(2)}
+              </span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-line bg-obsidian px-2.5 py-1 text-[11px] font-medium text-zinc-300">
+              <svg class="h-3.5 w-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>${svc.duration} min</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectService(id) {
+      state.selectedServiceId = id;
+      renderServices();
+      renderSummary();
+    }
+
+    function renderQuickDays() {
+      document.querySelectorAll(".quick-day-btn").forEach((btn) => {
+        const isActive = btn.dataset.date === state.selectedDateISO;
+        btn.className = isActive
+          ? "quick-day-btn rounded-xl border border-gold bg-gradient-to-b from-gold to-goldDark px-2 py-4 text-center text-obsidian shadow-md shadow-gold/15 transition"
+          : "quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center text-white transition hover:border-gold/50";
+      });
+      document.getElementById("datePicker").value = state.selectedDateISO;
+    }
+
+    function selectDate(dateISO) {
+      if (!dateISO) return;
+      state.selectedDateISO = dateISO;
+      state.selectedTime = null; // Reiniciar hora al cambiar de día
+      document.getElementById("confirmationCard").classList.add("hidden");
+      renderQuickDays();
+      renderTimeSlots();
+      renderSummary();
+    }
+
+    function isSlotBusy(dateISO, time) {
+      return state.appointments.some(
+        (a) =>
+          a.dateISO === dateISO &&
+          a.time === time &&
+          (a.status === "Confirmada" || a.status === "Atendida")
+      );
+    }
+
+    function renderTimeSlots() {
+      const label = document.getElementById("slotsDateLabel");
+      label.textContent = `HORARIOS PARA EL ${formatDateLabel(state.selectedDateISO).toUpperCase()}`;
+
+      const grid = document.getElementById("timeSlotsGrid");
+      grid.innerHTML = TIME_SLOTS.map((time) => {
+        const busy = isSlotBusy(state.selectedDateISO, time);
+        const chosen = state.selectedTime === time && !busy;
+
+        if (busy) {
+          return `
+            <button
+              type="button"
+              disabled
+              class="cursor-not-allowed rounded-xl border border-rose-900/60 bg-rose-950/35 px-3 py-3 text-center"
+            >
+              <span class="block text-xs font-semibold text-rose-300/70 line-through">${time}</span>
+              <span class="mt-0.5 block text-[10px] font-bold tracking-wider text-rose-400 uppercase">OCUPADO</span>
+            </button>
+          `;
+        }
+
+        if (chosen) {
+          return `
+            <button
+              type="button"
+              onclick="selectTime('${time}')"
+              class="rounded-xl border border-gold bg-gold px-3 py-3 text-center text-obsidian shadow-md shadow-gold/15 transition"
+            >
+              <span class="block text-xs font-extrabold">${time}</span>
+              <span class="mt-0.5 block text-[10px] font-bold uppercase">Elegido</span>
+            </button>
+          `;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectTime('${time}')"
+            class="rounded-xl border border-line bg-obsidian px-3 py-3 text-center text-white transition hover:border-gold/60 hover:bg-elevated"
+          >
+            <span class="block text-xs font-semibold">${time}</span>
+            <span class="mt-0.5 block text-[10px] text-zinc-400">Disponible</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectTime(time) {
+      if (isSlotBusy(state.selectedDateISO, time)) return;
+      state.selectedTime = time;
+      renderTimeSlots();
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const svc = getSelectedService();
+      document.getElementById("summaryService").textContent = `${svc.name} (${svc.duration} min)`;
+      document.getElementById("summaryDate").textContent = formatDateLabel(state.selectedDateISO);
+      document.getElementById("summaryTime").textContent = state.selectedTime || "Sin elegir";
+      document.getElementById("summaryPrice").textContent = `$${svc.price.toFixed(2)}`;
+    }
+
+    function confirmBooking() {
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+
+      if (!state.selectedTime) {
+        showToast("Por favor selecciona un horario disponible en el Paso 3.", true);
+        return;
+      }
+      if (!name) {
+        showToast("Ingresa tu nombre completo en el Paso 4.", true);
+        return;
+      }
+      if (!phone) {
+        showToast("Ingresa tu número de WhatsApp en el Paso 4.", true);
+        return;
+      }
+      if (isSlotBusy(state.selectedDateISO, state.selectedTime)) {
+        showToast("Ese horario acaba de ser ocupado. Elige otro.", true);
+        renderTimeSlots();
+        return;
+      }
+
+      const svc = getSelectedService();
+      const newAppointment = {
+        id: `cita-${Date.now()}`,
+        dateISO: state.selectedDateISO,
+        time: state.selectedTime,
+        status: "Confirmada",
+        client: name,
+        phone: phone,
+        serviceName: svc.name,
+        price: svc.price,
+      };
+
+      state.appointments.push(newAppointment);
+      saveAppointments();
+
+      const dateLabel = formatDateLabel(newAppointment.dateISO);
+      const message = [
+        "Hola González Barber Shop, quiero confirmar mi cita:",
+        `• Cliente: ${name}`,
+        `• WhatsApp: ${phone}`,
+        `• Servicio: ${svc.name} ($${svc.price.toFixed(2)})`,
+        `• Fecha: ${dateLabel}`,
+        `• Hora: ${newAppointment.time}`,
+      ].join("\n");
+
+      state.lastMessage = message;
+      const waUrl = `https://wa.me/${BARBER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+      document.getElementById("confirmTitle").textContent = `${dateLabel} • ${newAppointment.time} — ${svc.name}`;
+      document.getElementById("confirmDetails").textContent = `A nombre de ${name} (${phone}) por $${svc.price.toFixed(2)}. El horario ya quedó bloqueado.`;
+      document.getElementById("whatsappLink").href = waUrl;
+      document.getElementById("confirmationCard").classList.remove("hidden");
+
+      // Limpiar selección de hora y refrescar grilla
+      state.selectedTime = null;
+      renderTimeSlots();
+      renderSummary();
+      showToast("¡Cita guardada! Puedes enviarla por WhatsApp.");
+
+      // Intentar abrir WhatsApp sin fallar en vista previa
+      try {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      } catch (e) {
+        // Ignorar bloqueo de ventana emergente
+      }
+    }
+
+    function copyConfirmationMessage() {
+      if (!state.lastMessage) return;
+      const temp = document.createElement("textarea");
+      temp.value = state.lastMessage;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Mensaje de WhatsApp copiado.");
+      } catch (e) {
+        showToast("No se pudo copiar automáticamente.", true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // ==================== VISTA BARBERO ====================
+    function renderBarberFilters() {
+      const fixedDates = ["2026-12-29", "2026-12-30", "2026-12-31"];
+      const extraDates = Array.from(new Set(state.appointments.map((a) => a.dateISO)))
+        .filter((d) => !fixedDates.includes(d))
+        .sort();
+      const allDates = [...fixedDates, ...extraDates];
+
+      const container = document.getElementById("barberFilters");
+      const allBtn = `
+        <button
+          type="button"
+          onclick="setBarberFilter('all')"
+          class="rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+            state.barberFilter === "all"
+              ? "bg-gold text-obsidian"
+              : "border border-line bg-surface text-zinc-300 hover:border-gold/50"
+          }"
+        >
+          Todos los días
+        </button>
+      `;
+
+      const dateBtns = allDates.map((d) => `
+        <button
+          type="button"
+          onclick="setBarberFilter('${d}')"
+          class="rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+            state.barberFilter === d
+              ? "bg-gold text-obsidian"
+              : "border border-line bg-surface text-zinc-300 hover:border-gold/50"
+          }"
+        >
+          ${formatDateLabel(d)}
+        </button>
+      `).join("");
+
+      container.innerHTML = allBtn + dateBtns;
+    }
+
+    function setBarberFilter(filter) {
+      state.barberFilter = filter;
+      renderBarberView();
+    }
+
+    function toggleStatus(id) {
+      state.appointments = state.appointments.map((a) =>
+        a.id === id
+          ? { ...a, status: a.status === "Atendida" ? "Confirmada" : "Atendida" }
+          : a
+      );
+      saveAppointments();
+      renderBarberView();
+    }
+
+    function releaseHour(id) {
+      state.appointments = state.appointments.filter((a) => a.id !== id);
+      saveAppointments();
+      renderBarberView();
+      showToast("Horario liberado y disponible en la Vista Cliente.");
+    }
+
+    function restoreDemoData() {
+      state.appointments = DEMO_APPOINTMENTS.map((a) => ({ ...a }));
+      state.barberFilter = "all";
+      saveAppointments();
+      renderBarberView();
+      showToast("Datos demo restaurados (6 citas).");
+    }
+
+    const WEEKDAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+    const MONTHS_FULL_ES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    function toISODate(y, m, d) {
+      return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function parseISODate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function addDaysISO(iso, deltaDays) {
+      const dt = parseISODate(iso);
+      dt.setDate(dt.getDate() + deltaDays);
+      return toISODate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    }
+
+    function getDayStats(dateISO) {
+      const totalSlots = TIME_SLOTS.length;
+      const dayAppts = state.appointments.filter(
+        (a) => a.dateISO === dateISO && (a.status === "Confirmada" || a.status === "Atendida")
+      );
+      const bookedCount = dayAppts.length;
+      const availableCount = Math.max(0, totalSlots - bookedCount);
+      const income = dayAppts.reduce((sum, a) => sum + Number(a.price || 0), 0);
+      return { totalSlots, bookedCount, availableCount, income, appts: dayAppts };
+    }
+
+    function setBarberTab(tab) {
+      state.barberTab = tab;
+      document.querySelectorAll(".barber-tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "barber-tab-btn rounded-xl border border-gold bg-gold px-4 py-2 text-xs font-extrabold text-obsidian transition"
+          : "barber-tab-btn rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-gold/60";
+      });
+      document.getElementById("barberCalendarPanel").classList.toggle("hidden", tab !== "calendar");
+      document.getElementById("barberWeeklyPanel").classList.toggle("hidden", tab !== "weekly");
+      document.getElementById("barberListPanel").classList.toggle("hidden", tab !== "list");
+      renderBarberView();
+    }
+
+    function shiftCalendarMonth(delta) {
+      const [y, m] = state.calendarMonth.split("-").map(Number);
+      const dt = new Date(y, (m || 1) - 1 + delta, 1);
+      state.calendarMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+      renderCalendarPanel();
+    }
+
+    function selectCalendarDay(dateISO) {
+      state.selectedCalendarDay = dateISO;
+      renderCalendarPanel();
+    }
+
+    function shiftWeek(deltaDays) {
+      state.weekStartISO = addDaysISO(state.weekStartISO, deltaDays);
+      renderWeeklyPanel();
+    }
+
+    function renderCalendarPanel() {
+      const [y, m] = state.calendarMonth.split("-").map(Number);
+      const monthIdx = (m || 1) - 1;
+      document.getElementById("calendarMonthLabel").textContent = `${MONTHS_FULL_ES[monthIdx]} ${y}`;
+
+      const firstDay = new Date(y, monthIdx, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(y, monthIdx + 1, 0).getDate();
+
+      const grid = document.getElementById("calendarDaysGrid");
+      let html = "";
+
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="h-20 rounded-xl border border-transparent bg-obsidian/30"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = toISODate(y, m, d);
+        const stats = getDayStats(iso);
+        const isSelected = state.selectedCalendarDay === iso;
+        const hasBooked = stats.bookedCount > 0;
+
+        const toneClass = hasBooked
+          ? "border-rose-500/50 bg-rose-950/35 hover:border-rose-400"
+          : "border-emerald-500/40 bg-emerald-950/25 hover:border-emerald-400";
+
+        html += `
+          <button
+            type="button"
+            onclick="selectCalendarDay('${iso}')"
+            class="flex h-20 flex-col justify-between rounded-xl border p-2 text-left transition ${toneClass} ${
+              isSelected ? "ring-2 ring-gold border-gold" : ""
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-white">${d}</span>
+              <span class="h-2 w-2 rounded-full ${hasBooked ? "bg-rose-400" : "bg-emerald-400"}"></span>
+            </div>
+            <div class="space-y-0.5 text-[10px] font-bold leading-tight">
+              <div class="text-rose-300">Ag: ${stats.bookedCount}</div>
+              <div class="text-emerald-300">Disp: ${stats.availableCount}</div>
+            </div>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      // Detalle del día seleccionado
+      const selISO = state.selectedCalendarDay;
+      const selStats = getDayStats(selISO);
+      document.getElementById("selectedDayTitle").textContent = formatDateLabel(selISO);
+      document.getElementById("selectedDayBadges").innerHTML = `
+        <span class="rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-1 text-rose-200">
+          Rojo • Agendados: ${selStats.bookedCount}
+        </span>
+        <span class="rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-1 text-emerald-200">
+          Verde • Disponibles: ${selStats.availableCount}
+        </span>
+      `;
+
+      const slotsGrid = document.getElementById("selectedDaySlotsGrid");
+      slotsGrid.innerHTML = TIME_SLOTS.map((time) => {
+        const appt = state.appointments.find(
+          (a) => a.dateISO === selISO && a.time === time && (a.status === "Confirmada" || a.status === "Atendida")
+        );
+        if (appt) {
+          return `
+            <div class="rounded-xl border border-rose-500/50 bg-rose-950/40 p-2.5 text-center">
+              <div class="text-[11px] font-extrabold text-rose-200">${time}</div>
+              <div class="mt-0.5 truncate text-[10px] font-semibold text-rose-300">${appt.client}</div>
+              <button
+                type="button"
+                onclick="releaseHour('${appt.id}')"
+                class="mt-1.5 w-full rounded-md border border-rose-400/40 bg-rose-900/50 px-1.5 py-0.5 text-[9px] font-bold text-rose-100 hover:bg-rose-800/60"
+              >
+                Liberar
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <div class="rounded-xl border border-emerald-500/45 bg-emerald-950/30 p-2.5 text-center">
+            <div class="text-[11px] font-extrabold text-emerald-200">${time}</div>
+            <div class="mt-0.5 text-[10px] font-bold uppercase text-emerald-300">Disponible</div>
+          </div>
+        `;
+      }).join("");
+
+      // Actualizar KPIs del encabezado con el día seleccionado
+      const activeBooked = state.appointments.filter((a) => a.status === "Confirmada" || a.status === "Atendida").length;
+      document.getElementById("kpiAgendados").textContent = String(activeBooked);
+      document.getElementById("kpiDisponibles").textContent = String(selStats.availableCount);
+    }
+
+    function renderWeeklyPanel() {
+      const startISO = state.weekStartISO;
+      const days = Array.from({ length: 7 }, (_, i) => addDaysISO(startISO, i));
+      const endISO = days[6];
+      document.getElementById("weekRangeLabel").textContent =
+        `Semana: ${formatDateLabel(startISO)} — ${formatDateLabel(endISO)}`;
+
+      let weekTotalBooked = 0;
+      const grid = document.getElementById("weeklyCalendarGrid");
+
+      grid.innerHTML = days.map((iso, idx) => {
+        const stats = getDayStats(iso);
+        weekTotalBooked += stats.bookedCount;
+        const [, , dayNum] = iso.split("-");
+        const hasBooked = stats.bookedCount > 0;
+
+        const apptsHtml = stats.appts.length
+          ? stats.appts
+              .slice()
+              .sort((a, b) => TIME_SLOTS.indexOf(a.time) - TIME_SLOTS.indexOf(b.time))
+              .map(
+                (a) => `
+                  <div class="rounded-lg border border-rose-500/35 bg-rose-950/35 px-2 py-1 text-[10px]">
+                    <div class="font-bold text-rose-200">${a.time}</div>
+                    <div class="truncate text-rose-300/90">${a.client}</div>
+                  </div>
+                `
+              )
+              .join("")
+          : `<div class="rounded-lg border border-emerald-500/25 bg-emerald-950/20 px-2 py-2 text-center text-[10px] font-semibold text-emerald-300">Sin citas</div>`;
+
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border p-3 ${
+            hasBooked ? "border-rose-500/45 bg-obsidian" : "border-emerald-500/35 bg-obsidian"
+          }">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-line pb-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-gold">${WEEKDAYS_ES[idx]}</div>
+                  <div class="text-sm font-extrabold text-white">${Number(dayNum)} ${MONTHS_ES[Number(iso.split("-")[1]) - 1]}</div>
+                </div>
+                <div class="rounded-xl border border-rose-500/40 bg-rose-950/50 px-2.5 py-1 text-center">
+                  <div class="text-[9px] font-bold uppercase text-rose-300">Agend.</div>
+                  <div class="text-base font-extrabold leading-none text-white">${stats.bookedCount}</div>
+                </div>
+              </div>
+              <div class="space-y-1.5">${apptsHtml}</div>
+            </div>
+            <div class="mt-3 flex items-center justify-between border-t border-line pt-2 text-[10px] font-semibold">
+              <span class="text-emerald-300">Disp: ${stats.availableCount}</span>
+              <span class="text-gold">$${stats.income.toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("weekTotalBadge").textContent =
+        `Total semana: ${weekTotalBooked} agendados`;
+    }
+
+    function renderBarberView() {
+      renderBarberFilters();
+
+      const filtered = state.barberFilter === "all"
+        ? [...state.appointments]
+        : state.appointments.filter((a) => a.dateISO === state.barberFilter);
+
+      // Ordenar por fecha y hora aproximada
+      filtered.sort((a, b) => {
+        if (a.dateISO !== b.dateISO) return a.dateISO.localeCompare(b.dateISO);
+        return TIME_SLOTS.indexOf(a.time) - TIME_SLOTS.indexOf(b.time);
+      });
+
+      const totalIncome = filtered.reduce((sum, a) => sum + Number(a.price || 0), 0);
+      document.getElementById("kpiCitas").textContent = String(filtered.length);
+      document.getElementById("kpiIngreso").textContent = `$${totalIncome.toFixed(2)}`;
+
+      const activeBooked = state.appointments.filter((a) => a.status === "Confirmada" || a.status === "Atendida").length;
+      const selStats = getDayStats(state.selectedCalendarDay);
+      document.getElementById("kpiAgendados").textContent = String(activeBooked);
+      document.getElementById("kpiDisponibles").textContent = String(selStats.availableCount);
+
+      renderCalendarPanel();
+      renderWeeklyPanel();
+
+      const list = document.getElementById("appointmentsList");
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-2xl border border-line bg-surface p-8 text-center text-sm text-zinc-400">
+            No hay citas registradas para este filtro.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map((apt) => {
+        const isAtendida = apt.status === "Atendida";
+        return `
+          <div class="flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
+            isAtendida
+              ? "border-emerald-500/35 bg-emerald-950/15"
+              : "border-line bg-surface"
+          }">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[11px] font-semibold text-gold">
+                  ${formatDateLabel(apt.dateISO)} • ${apt.time}
+                </span>
+                <span class="rounded-lg px-2.5 py-0.5 text-[11px] font-semibold ${
+                  isAtendida
+                    ? "bg-emerald-500/20 text-emerald-300"
+                    : "border border-gold/25 bg-elevated text-zinc-200"
+                }">
+                  ${apt.status}
+                </span>
+              </div>
+              <p class="text-sm font-bold text-white sm:text-base">
+                ${apt.client} <span class="font-normal text-zinc-400">(${apt.phone})</span>
+              </p>
+              <p class="text-xs text-zinc-300">
+                ${apt.serviceName} — <strong class="text-gold">$${Number(apt.price).toFixed(2)}</strong>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="toggleStatus('${apt.id}')"
+                class="rounded-xl border px-3.5 py-2 text-xs font-semibold transition active:scale-[0.98] ${
+                  isAtendida
+                    ? "border-line bg-elevated text-zinc-200 hover:border-gold/60"
+                    : "border-emerald-500/40 bg-emerald-900/35 text-emerald-200 hover:bg-emerald-800/40"
+                }"
+              >
+                ${isAtendida ? "Marcar Confirmada" : "Marcar Atendida"}
+              </button>
+              <button
+                type="button"
+                onclick="releaseHour('${apt.id}')"
+                class="rounded-xl border border-rose-500/40 bg-rose-950/35 px-3.5 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-900/45 active:scale-[0.98]"
+              >
+                Liberar hora
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderClientView() {
+      renderServices();
+      renderQuickDays();
+      renderTimeSlots();
+      renderSummary();
+    }
+
+    // Inicialización
+    renderClientView();
+  </script>
+</body>
+</html>
