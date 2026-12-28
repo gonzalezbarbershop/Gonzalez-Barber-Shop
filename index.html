@@ -553,10 +553,10 @@
             </div>
             <div class="flex flex-wrap items-center gap-3 text-xs">
               <span class="inline-flex items-center gap-1.5 text-rose-300">
-                <span class="h-3 w-3 rounded bg-rose-500/70 border border-rose-400"></span> Agendados (rojo)
+                <span class="h-3 w-3 rounded bg-rose-500/70 border border-rose-400"></span> Lleno (rojo)
               </span>
               <span class="inline-flex items-center gap-1.5 text-emerald-300">
-                <span class="h-3 w-3 rounded bg-emerald-500/70 border border-emerald-400"></span> Disponibles (verde)
+                <span class="h-3 w-3 rounded bg-emerald-500/70 border border-emerald-400"></span> Cupos libres (verde)
               </span>
             </div>
           </div>
@@ -1305,20 +1305,24 @@
         const iso = toISODate(y, m, d);
         const stats = getDayStats(iso);
         const isSelected = state.selectedCalendarDay === iso;
-        const hasBooked = stats.bookedCount > 0;
-        const toneClass = hasBooked
-          ? "border-rose-500/50 bg-rose-950/35 hover:border-rose-400"
-          : "border-emerald-500/40 bg-emerald-950/25 hover:border-emerald-400";
+        const isFull = stats.availableCount === 0 && stats.totalSlots > 0;
+        const toneClass = isFull
+          ? "border-2 border-rose-500 bg-rose-950/55 hover:border-rose-300 shadow-[inset_0_0_0_1px_rgba(244,63,94,0.45)]"
+          : "border-2 border-emerald-500 bg-emerald-950/45 hover:border-emerald-300 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.45)]";
+        const badgeText = isFull ? "LLENO" : `${stats.availableCount} libres`;
+        const badgeClass = isFull
+          ? "bg-rose-500/30 text-rose-200 border border-rose-400/60"
+          : "bg-emerald-500/25 text-emerald-200 border border-emerald-400/60";
 
         html += `
-          <button type="button" onclick="selectCalendarDay('${iso}')" class="flex h-20 flex-col justify-between rounded-xl border p-2 text-left transition ${toneClass} ${isSelected ? "ring-2 ring-gold border-gold" : ""}">
-            <div class="flex items-center justify-between">
+          <button type="button" onclick="selectCalendarDay('${iso}')" class="relative flex h-24 flex-col justify-between rounded-xl p-2 text-left transition ${toneClass} ${isSelected ? "ring-2 ring-gold" : ""}">
+            <div class="flex items-center justify-between gap-1">
               <span class="text-xs font-extrabold text-white">${d}</span>
-              <span class="h-2 w-2 rounded-full ${hasBooked ? "bg-rose-400" : "bg-emerald-400"}"></span>
+              <span class="rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${badgeClass}">${badgeText}</span>
             </div>
-            <div class="space-y-0.5 text-[10px] font-bold leading-tight">
-              <div class="text-rose-300">Ag: ${stats.bookedCount}</div>
-              <div class="text-emerald-300">Disp: ${stats.availableCount}</div>
+            <div class="rounded-md border border-white/10 bg-obsidian/65 px-1.5 py-1 text-[10px] font-bold leading-tight">
+              <div class="${isFull ? "text-rose-200" : "text-emerald-200"}">Disp: ${stats.availableCount}/${stats.totalSlots}</div>
+              <div class="text-zinc-300">Ag: ${stats.bookedCount}</div>
             </div>
           </button>
         `;
@@ -1341,17 +1345,17 @@
         });
         if (appt) {
           return `
-            <div class="rounded-xl border border-rose-500/50 bg-rose-950/40 p-2.5 text-center">
-              <div class="text-[11px] font-extrabold text-rose-200">${time}</div>
-              <div class="mt-0.5 truncate text-[10px] font-semibold text-rose-300">${appt.client}</div>
-              <button type="button" onclick="releaseHour('${appt.id}')" class="mt-1.5 w-full rounded-md border border-rose-400/40 bg-rose-900/50 px-1.5 py-0.5 text-[9px] font-bold text-rose-100 hover:bg-rose-800/60">Liberar</button>
+            <div class="rounded-xl border-2 border-rose-500 bg-rose-900/55 p-2.5 text-center shadow-sm shadow-rose-950">
+              <div class="text-[11px] font-extrabold text-white">${time}</div>
+              <div class="mt-0.5 truncate text-[10px] font-bold text-rose-100">${appt.client}</div>
+              <button type="button" onclick="releaseHour('${appt.id}')" class="mt-1.5 w-full rounded-md border border-rose-300/60 bg-rose-950/80 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-100 hover:bg-rose-800">Liberar</button>
             </div>
           `;
         }
         return `
-          <div class="rounded-xl border border-emerald-500/45 bg-emerald-950/30 p-2.5 text-center">
-            <div class="text-[11px] font-extrabold text-emerald-200">${time}</div>
-            <div class="mt-0.5 text-[10px] font-bold uppercase text-emerald-300">Disponible</div>
+          <div class="rounded-xl border-2 border-emerald-500 bg-emerald-900/50 p-2.5 text-center shadow-sm shadow-emerald-950">
+            <div class="text-[11px] font-extrabold text-white">${time}</div>
+            <div class="mt-0.5 text-[10px] font-extrabold uppercase text-emerald-200">Disponible</div>
           </div>
         `;
       }).join("");
