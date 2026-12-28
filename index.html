@@ -163,7 +163,7 @@
           title="Sincronizar con Google Sheets"
         >
           <span id="syncStatusDot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
-          <span id="syncLabel">Sync</span>
+          <span id="syncLabel" class="text-emerald-400 font-semibold">Estado actualizado</span>
         </button>
 
         <button
@@ -611,19 +611,19 @@
 
           <div class="space-y-2.5">
             <a href="https://wa.me/50374670712" target="_blank" rel="noopener noreferrer" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">WA</span>
+              <img src="img/WHATSAPP.jpg" alt="WhatsApp" class="h-8 w-8 shrink-0 rounded-full border border-gold/70 object-cover bg-obsidian" />
               <span>WhatsApp Directo</span>
             </a>
             <a href="#clientView" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">IG</span>
+              <img src="img/INSTAGRAM.png" alt="Instagram" class="h-8 w-8 shrink-0 rounded-full border border-gold/70 object-cover bg-obsidian" />
               <span>Instagram (@gonzalezbarber)</span>
             </a>
             <a href="#clientView" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">TT</span>
+              <img src="img/TIK TOK.png" alt="TikTok" class="h-8 w-8 shrink-0 rounded-full border border-gold/70 object-cover bg-white" />
               <span>TikTok (Cortes &amp; Fade)</span>
             </a>
             <a href="#clientView" class="gold-pill-btn flex items-center gap-3 rounded-full px-4 py-2.5 text-xs font-bold text-white">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-obsidian text-gold">FB</span>
+              <img src="img/Facebook.png" alt="Facebook" class="h-8 w-8 shrink-0 rounded-full border border-gold/70 object-cover bg-obsidian" />
               <span>Facebook Oficial</span>
             </a>
           </div>
@@ -639,7 +639,7 @@
             </div>
             <div class="flex items-center justify-between">
               <span class="text-zinc-400">Zona</span>
-              <span class="font-semibold text-zinc-200">Apopa / El Salvador</span>
+              <span class="font-semibold text-zinc-200">Lourdes</span>
             </div>
           </div>
         </div>
@@ -745,6 +745,11 @@
       const label = document.getElementById("syncLabel");
       if (!dot || !label) return;
       label.textContent = text;
+      label.className = status === "ok"
+        ? "text-emerald-400 font-semibold"
+        : status === "busy"
+          ? "text-amber-300 font-semibold"
+          : "text-rose-400 font-semibold";
       dot.className = "h-2 w-2 rounded-full " + (
         status === "ok" ? "bg-emerald-400" :
         status === "busy" ? "bg-amber-400 animate-pulse" : "bg-rose-400"
@@ -797,7 +802,7 @@
 
     async function syncFromSheet(notify = false) {
       if (!API_URL) return;
-      setSyncIndicator("busy", "Sync...");
+      setSyncIndicator("busy", "Actualizando...");
       try {
         const res = await fetch(`${API_URL}?t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
@@ -841,7 +846,7 @@
         }
 
         state.offline = false;
-        setSyncIndicator("ok", "Sheet OK");
+        setSyncIndicator("ok", "Estado actualizado");
         renderSidebarPrices();
         if (state.view === "client") {
           renderClientView();
@@ -1079,7 +1084,7 @@
           Estado: newAppointment.status,
           Notas: newAppointment.notes,
         });
-        setSyncIndicator("ok", "Sheet OK");
+        setSyncIndicator("ok", "Estado actualizado");
       } catch (e) {
         setSyncIndicator("err", "Caché");
       }
