@@ -153,6 +153,13 @@
         </div>
       </div>
 
+      <!-- Título central dinámico -->
+      <div class="hidden md:flex flex-1 items-center justify-center px-4 text-center">
+        <span id="headerCenterTitle" class="text-sm lg:text-lg font-extrabold tracking-[0.18em] text-gold uppercase">
+          AGENDAR CITA
+        </span>
+      </div>
+
       <!-- Botón alternar Vista Cliente / Vista Barbero -->
       <div class="flex items-center gap-2">
         <button
@@ -880,16 +887,19 @@
       const barberView = document.getElementById("barberView");
       const label = document.getElementById("toggleViewLabel");
 
+      const centerTitle = document.getElementById("headerCenterTitle");
       if (state.view === "barber") {
         clientView.classList.add("hidden");
         barberView.classList.remove("hidden");
         label.textContent = "Vista Cliente";
+        if (centerTitle) centerTitle.textContent = "BARBERO CONTROL DE CITAS";
         renderBarberView();
         syncFromSheet(false);
       } else {
         barberView.classList.add("hidden");
         clientView.classList.remove("hidden");
         label.textContent = "Vista Barbero";
+        if (centerTitle) centerTitle.textContent = "AGENDAR CITA";
         renderClientView();
         syncFromSheet(false);
       }
