@@ -841,7 +841,7 @@
             .map((c) => ({
               id: String(c.ID_Cita || `cita-${Math.random()}`),
               dateISO: normalizeDateISO(c.Fecha),
-              time: String(c.Hora || ""),
+              time: normalizeTimeKey(c.Hora),
               serviceName: String(c.Servicio || ""),
               price: Number(c.Precio || 0),
               client: String(c.Cliente || ""),
@@ -979,14 +979,22 @@
       renderSummary();
     }
 
+    function normalizeTimeKey(rawTime) {
+      return String(rawTime || "").trim().replace(/\s+/g, " ").toUpperCase();
+    }
+
+    function normalizeStatusKey(rawStatus) {
+      return String(rawStatus || "Confirmada").trim().toLowerCase();
+    }
+
     function isSlotBusy(dateISO, time) {
       const iso = normalizeDateISO(dateISO);
-      return state.appointments.some(
-        (a) =>
-          normalizeDateISO(a.dateISO) === iso &&
-          a.time === time &&
-          (a.status === "Confirmada" || a.status === "Atendida")
-      );
+      const tKey = normalizeTimeKey(time);
+      return state.appointments.some((a) => {
+        const st = normalizeStatusKey(a.status);
+        const active = st === "confirmada" || st === "atendida" || st === "confirmado" || st === "ocupada" || st === "agendada";
+        return normalizeDateISO(a.dateISO) === iso && normalizeTimeKey(a.time) === tKey && active;
+      });
     }
 
     function renderTimeSlots() {
@@ -1057,8 +1065,32 @@
         showToast("Ingresa tu número de WhatsApp en el Paso 4.", true);
         return;
       }
+      // Re-verificar contra Google Sheets antes de agendar para evitar duplicados
+      if (API_URL) {
+        try {
+          const res = await fetch(`${API_URL}?t=${Date.now()}`, { cache: "no-store" });
+          const fresh = await res.json();
+          if (fresh && Array.isArray(fresh.citas)) {
+            state.appointments = fresh.citas
+              .filter((c) => c.ID_Cita || c.Cliente)
+              .map((c) => ({
+                id: String(c.ID_Cita || `cita-${Math.random()}`),
+                dateISO: normalizeDateISO(c.Fecha),
+                time: normalizeTimeKey(c.Hora),
+                serviceName: String(c.Servicio || ""),
+                price: Number(c.Precio || 0),
+                client: String(c.Cliente || ""),
+                phone: String(c.Telefono || ""),
+                status: String(c.Estado || "Confirmada"),
+                notes: String(c.Notas || ""),
+              }));
+            saveAppointmentsToCache();
+          }
+        } catch (e) {}
+      }
+
       if (isSlotBusy(state.selectedDateISO, state.selectedTime)) {
-        showToast("Ese horario acaba de ser ocupado. Elige otro.", true);
+        showToast("Ese horario ya está ocupado. Elige otro.", true);
         renderTimeSlots();
         return;
       }
@@ -1212,9 +1244,10 @@
     function getDayStats(dateISO) {
       const iso = normalizeDateISO(dateISO);
       const totalSlots = TIME_SLOTS.length;
-      const dayAppts = state.appointments.filter(
-        (a) => normalizeDateISO(a.dateISO) === iso && (a.status === "Confirmada" || a.status === "Atendida")
-      );
+      const dayAppts = state.appointments.filter((a) => {
+        const st = normalizeStatusKey(a.status);
+        return normalizeDateISO(a.dateISO) === iso && (st === "confirmada" || st === "atendida" || st === "confirmado" || st === "ocupada" || st === "agendada");
+      });
       const bookedCount = dayAppts.length;
       const availableCount = Math.max(0, totalSlots - bookedCount);
       const income = dayAppts.reduce((sum, a) => sum + Number(a.price || 0), 0);
@@ -1302,9 +1335,10 @@
 
       const slotsGrid = document.getElementById("selectedDaySlotsGrid");
       slotsGrid.innerHTML = TIME_SLOTS.map((time) => {
-        const appt = state.appointments.find(
-          (a) => normalizeDateISO(a.dateISO) === selISO && a.time === time && (a.status === "Confirmada" || a.status === "Atendida")
-        );
+        const appt = state.appointments.find((a) => {
+          const st = normalizeStatusKey(a.status);
+          return normalizeDateISO(a.dateISO) === selISO && normalizeTimeKey(a.time) === normalizeTimeKey(time) && (st === "confirmada" || st === "atendida" || st === "confirmado" || st === "ocupada" || st === "agendada");
+        });
         if (appt) {
           return `
             <div class="rounded-xl border border-rose-500/50 bg-rose-950/40 p-2.5 text-center">
@@ -1447,9 +1481,15 @@
       renderSummary();
     }
 
-    // Inicialización + sincronización con Google Sheets
+    // Inicialización + sincronización con Google Sheets + polling automático
     renderClientView();
     syncFromSheet(false);
+    setInterval(() => {
+      syncFromSheet(false);
+    }, 25000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncFromSheet(false);
+    });
   </script>
 </body>
 </html>
