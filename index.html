@@ -278,20 +278,23 @@
 
         <div class="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-4">
           <div class="grid grid-cols-3 gap-3" id="quickDaysGrid">
-            <button type="button" data-date="2026-12-29" onclick="selectDate('2026-12-29')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
+            <button type="button" data-date="2026-12-29" data-day-label="MAR" data-day-num="29" onclick="selectDate('2026-12-29')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
               <span class="block text-[10px] font-semibold tracking-widest uppercase opacity-80">MAR</span>
-              <span class="block text-2xl font-extrabold leading-tight">29</span>
+              <span class="block text-3xl font-extrabold leading-tight">29</span>
               <span class="block text-[10px] font-semibold uppercase opacity-80">DIC</span>
+              <span class="quick-day-status mt-1 inline-block rounded px-2 py-0.5 text-[10px] font-extrabold uppercase"></span>
             </button>
-            <button type="button" data-date="2026-12-30" onclick="selectDate('2026-12-30')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
+            <button type="button" data-date="2026-12-30" data-day-label="MIÉ" data-day-num="30" onclick="selectDate('2026-12-30')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
               <span class="block text-[10px] font-semibold tracking-widest uppercase opacity-80">MIÉ</span>
-              <span class="block text-2xl font-extrabold leading-tight">30</span>
+              <span class="block text-3xl font-extrabold leading-tight">30</span>
               <span class="block text-[10px] font-semibold uppercase opacity-80">DIC</span>
+              <span class="quick-day-status mt-1 inline-block rounded px-2 py-0.5 text-[10px] font-extrabold uppercase"></span>
             </button>
-            <button type="button" data-date="2026-12-31" onclick="selectDate('2026-12-31')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
+            <button type="button" data-date="2026-12-31" data-day-label="JUE" data-day-num="31" onclick="selectDate('2026-12-31')" class="quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center transition">
               <span class="block text-[10px] font-semibold tracking-widest uppercase opacity-80">JUE</span>
-              <span class="block text-2xl font-extrabold leading-tight">31</span>
+              <span class="block text-3xl font-extrabold leading-tight">31</span>
               <span class="block text-[10px] font-semibold uppercase opacity-80">DIC</span>
+              <span class="quick-day-status mt-1 inline-block rounded px-2 py-0.5 text-[10px] font-extrabold uppercase"></span>
             </button>
           </div>
 
@@ -960,10 +963,31 @@
 
     function renderQuickDays() {
       document.querySelectorAll(".quick-day-btn").forEach((btn) => {
-        const isActive = btn.dataset.date === state.selectedDateISO;
-        btn.className = isActive
-          ? "quick-day-btn rounded-xl border border-gold bg-gradient-to-b from-gold to-goldDark px-2 py-4 text-center text-obsidian shadow-md shadow-gold/15 transition"
-          : "quick-day-btn rounded-xl border border-line bg-obsidian px-2 py-4 text-center text-white transition hover:border-gold/50";
+        const dateISO = btn.dataset.date;
+        const isActive = dateISO === state.selectedDateISO;
+        const stats = getDayStats(dateISO);
+        const isFull = stats.availableCount === 0 && stats.totalSlots > 0;
+        const statusEl = btn.querySelector(".quick-day-status");
+
+        if (isFull) {
+          btn.className = isActive
+            ? "quick-day-btn rounded-xl border-2 border-rose-300 bg-rose-700 px-2 py-3 text-center text-white ring-2 ring-gold shadow-md transition"
+            : "quick-day-btn rounded-xl border-2 border-rose-500 bg-rose-950/80 px-2 py-3 text-center text-rose-100 hover:border-rose-300 transition";
+          if (statusEl) {
+            statusEl.textContent = "LLENO";
+            statusEl.className = "quick-day-status mt-1 inline-block rounded bg-rose-500/40 border border-rose-300/70 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white";
+          }
+        } else {
+          btn.className = isActive
+            ? "quick-day-btn rounded-xl border-2 border-gold bg-gradient-to-b from-gold to-goldDark px-2 py-3 text-center text-obsidian shadow-md shadow-gold/15 transition"
+            : "quick-day-btn rounded-xl border-2 border-emerald-500 bg-emerald-950/60 px-2 py-3 text-center text-emerald-100 hover:border-emerald-300 transition";
+          if (statusEl) {
+            statusEl.textContent = `${stats.availableCount} libres`;
+            statusEl.className = isActive
+              ? "quick-day-status mt-1 inline-block rounded bg-obsidian/80 px-2 py-0.5 text-[10px] font-extrabold uppercase text-gold"
+              : "quick-day-status mt-1 inline-block rounded bg-emerald-500/30 border border-emerald-300/60 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-100";
+          }
+        }
       });
       document.getElementById("datePicker").value = state.selectedDateISO;
     }
@@ -1320,14 +1344,14 @@
           : "bg-emerald-500/25 text-emerald-200 border border-emerald-400/60";
 
         html += `
-          <button type="button" onclick="selectCalendarDay('${iso}')" class="relative flex h-24 flex-col justify-between rounded-xl p-2 text-left transition ${toneClass} ${isSelected ? "ring-2 ring-gold" : ""}">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-extrabold text-white">${d}</span>
-              <span class="rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${badgeClass}">${badgeText}</span>
+          <button type="button" onclick="selectCalendarDay('${iso}')" class="relative flex h-28 flex-col justify-between rounded-xl p-2 text-left transition ${toneClass} ${isSelected ? "ring-2 ring-gold" : ""}">
+            <div class="flex items-start justify-between gap-1">
+              <span class="text-2xl font-black leading-none text-white sm:text-3xl">${d}</span>
+              <span class="rounded px-1.5 py-0.5 text-[10px] font-black uppercase ${badgeClass}">${badgeText}</span>
             </div>
-            <div class="rounded-md border border-white/10 bg-obsidian/65 px-1.5 py-1 text-[10px] font-bold leading-tight">
-              <div class="${isFull ? "text-rose-200" : "text-emerald-200"}">Disp: ${stats.availableCount}/${stats.totalSlots}</div>
-              <div class="text-zinc-300">Ag: ${stats.bookedCount}</div>
+            <div class="rounded-md border border-white/10 bg-obsidian/70 px-1.5 py-1 text-[11px] font-extrabold leading-tight">
+              <div class="${isFull ? "text-rose-200" : "text-emerald-200"}">${isFull ? "LLENO (0)" : `${stats.availableCount} cupos`}</div>
+              <div class="text-[10px] text-zinc-300">Disp: ${stats.availableCount}/${stats.totalSlots}</div>
             </div>
           </button>
         `;
